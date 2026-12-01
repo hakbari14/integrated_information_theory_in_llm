@@ -20,7 +20,7 @@ class iit_learnability_openthought_qwen3_8b(iit_learnability_self_consistency):
         return 5000
 
     def create_logger(self, run_number) -> iit_learnability_logger:
-        return iit_learnability_logger(log_file_name = f'integrated_information_theory/inference/analysis/iit_learnability/self_consistency/openthought_qwen3_8b/run_{run_number}/iit_learnability_openthought_qwen3_8b.csv')
+        return iit_learnability_logger(log_file_name = f'logs/iit_learnability/openthought_qwen3_8b/run_{run_number}/iit_learnability_openthought_qwen3_8b.csv')
 
 
 t = iit_learnability_openthought_qwen3_8b(modelname='Qwen/Qwen3-8B', num_sequences=128)

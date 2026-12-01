@@ -20,7 +20,7 @@ class iit_learnability_openthought_deepSeek_r1_distill_qwen_7b(iit_learnability_
         return 5000
 
     def create_logger(self, run_number) -> iit_learnability_logger:
-        return iit_learnability_logger(log_file_name = f'integrated_information_theory/inference/analysis/iit_learnability/self_consistency/openthought_deepseek_r1_7b/run_{run_number}/iit_learnability_openthought_deepSeek_r1_distill_qwen_7b.csv')
+        return iit_learnability_logger(log_file_name = f'logs/iit_learnability/openthought_deepseek_r1_7b/run_{run_number}/iit_learnability_openthought_deepSeek_r1_distill_qwen_7b.csv')
 
 
 t = iit_learnability_openthought_deepSeek_r1_distill_qwen_7b(modelname='deepseek-ai/DeepSeek-R1-Distill-Qwen-7B', num_sequences=128)
