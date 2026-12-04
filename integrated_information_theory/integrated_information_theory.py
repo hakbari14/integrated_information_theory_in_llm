@@ -207,6 +207,29 @@ class integrated_information_theory(ABC):
         iit_entity.release_memory(iit_entity_list)
         return entity
 
+    def calculate_iit_reward_prompt_list(self, iit_entity_list, dimension: int):
+        if len(iit_entity_list) == 0:
+            return iit_entity_list
+
+        tpm_sbs = self.build_tpm_list(iit_entity_list, dimension)
+        for entity in iit_entity_list:
+            try:
+                weights_ts = self.build_weights(entity)
+                raw_value = self.calculate_iit(entity, tpm_sbs, weights_ts)
+                entity.set_iit_reward_raw(raw_value)
+                iit_value = self.compute_last_layer_on_reward(raw_value)
+                entity.set_iit_reward(iit_value)
+                tpm_loss, tpm_entropy = self.calculate_tpm_loss_entropy(entity, tpm_sbs)
+                entity.set_tpm_loss(tpm_loss)
+                entity.set_tpm_entropy(tpm_entropy)
+            except Exception as e:
+                print(f"[Error] calculate[calculate_iit]: {e}")
+                entity.set_iit_reward(0.0)
+                entity.set_iit_reward_raw(0.0)
+                entity.set_iit_reward_raw_actual(0.0)
+        
+        return iit_entity_list
+
     def calculate_reduced_dimention(self, tokens_count):
         if self.get_config().get_adaptive_dim() == False:
             return self.get_config().get_reduced_dim(), self.get_config().get_reduced_dim()

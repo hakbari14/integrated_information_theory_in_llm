@@ -1,0 +1,19 @@
+from integrated_information_theory.inference.analysis.iit_learnability.calculate_iit_reward.iit_learnability_calculate_iit_reward import iit_learnability_calculate_iit_reward
+from integrated_information_theory.logger.inference.iit_learnability.iit_learnability_logger import iit_learnability_logger
+from integrated_information_theory.logger.inference.iit_learnability.iit_learnability_calculate_logger import iit_learnability_calculate_logger
+
+class iit_learnability_calculate_iit_reward_openthought_deepSeek_r1_distill_qwen_7b(iit_learnability_calculate_iit_reward): 
+
+    def __init__(self, n_processes: int, batch_size: int) -> None:
+        super().__init__(n_processes, batch_size)
+ 
+    def create_logger_self_consistency(self, run_number) -> iit_learnability_logger:
+        return iit_learnability_logger(log_file_name = f'logs/iit_learnability/openthought_deepseek_r1_7b/run_{run_number}/iit_learnability_openthought_deepSeek_r1_distill_qwen_7b.parquet')
+
+    def create_logger(self, run_number) -> iit_learnability_calculate_logger:
+        return iit_learnability_calculate_logger(log_file_name = f'logs/iit_learnability/openthought_deepseek_r1_7b/run_{run_number}/iit_learnability_calculate_iit_reward_openthought_deepSeek_r1_distill_qwen_7b.csv')
+
+
+t = iit_learnability_calculate_iit_reward_openthought_deepSeek_r1_distill_qwen_7b(n_processes=40, batch_size=4)
+t.calculate_iit_reward(from_run_number=2, to_run_number=3)
+

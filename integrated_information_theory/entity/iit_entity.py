@@ -203,6 +203,9 @@ class iit_entity:
 
     def set_all_markov_chain(self, value):
         self.markov_chain = value
+        if len(self.get_iit_token_list()) == 0:
+            return None
+        
         for idx, m in enumerate(self.markov_chain):
             t_entity_list = list(filter(lambda x: x.get_token_number() == idx , self.get_iit_token_list()))
             if len(t_entity_list) == 0: continue

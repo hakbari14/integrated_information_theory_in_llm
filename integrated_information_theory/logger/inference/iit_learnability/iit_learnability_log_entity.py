@@ -23,12 +23,6 @@ class iit_learnability_log_entity:
     iit_completion_embedding_4 : Optional[str] = None
     iit_completion_embedding_5 : Optional[str] = None
     
-    iit_reward_settings : Optional[str] = None
-    iit_reward_raw_actual : Optional[float] = 0.0
-    iit_reward_raw : Optional[float] = 0.0
-    iit_reward : Optional[float] = 0.0
-    completion_embedding_shape_iit : Optional[str] = None
-
     def equal(self, x):
         return self.ID == x.ID
 

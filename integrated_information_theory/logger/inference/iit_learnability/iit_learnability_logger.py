@@ -11,7 +11,7 @@ class iit_learnability_logger(inference_logger):
         super().__init__(log_file_name)
 
     def load_logs_list(self) -> list[iit_learnability_log_entity]:
-        df = pd.read_csv(self.get_log_file_name())
+        df = self.load()
 
         log_list: list[iit_learnability_log_entity] = []
         for _, a_row in df.iterrows():
@@ -31,19 +31,20 @@ class iit_learnability_logger(inference_logger):
             
             iit_completion_embedding_3 = a_row["IIT_Completion_Embedding_3"]
             if iit_completion_embedding_3 is not None:
-                log.iit_completion_embedding_3 = np.array(json.loads(iit_completion_embedding_3),dtype=np.float64)
+                # log.iit_completion_embedding_3 = np.array(json.loads(iit_completion_embedding_3),dtype=np.float64)
+                log.iit_completion_embedding_3 = np.stack(iit_completion_embedding_3)
 
             iit_completion_embedding_4 = a_row["IIT_Completion_Embedding_4"]
             if iit_completion_embedding_4 is not None:
-                log.iit_completion_embedding_4 = np.array(json.loads(iit_completion_embedding_4),dtype=np.float64)
+                log.iit_completion_embedding_4 = np.stack(iit_completion_embedding_4)
 
             iit_completion_embedding_5 = a_row["IIT_Completion_Embedding_5"]
             if iit_completion_embedding_5 is not None:
-                log.iit_completion_embedding_5 = np.array(json.loads(iit_completion_embedding_5),dtype=np.float64)
+                log.iit_completion_embedding_5 = np.stack(iit_completion_embedding_5)
 
             completion_mean_representation = a_row["Completion_Mean_Representation"]
             if completion_mean_representation is not None:
-                log.completion_mean_representation = np.array(json.loads(completion_mean_representation),dtype=np.float64)
+                log.completion_mean_representation = np.stack(completion_mean_representation)
             
             log_list.append(log)
 

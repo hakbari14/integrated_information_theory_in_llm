@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 import os
 import csv
-
+import pandas as pd
 
 class logger(ABC): 
 
@@ -107,6 +107,12 @@ class logger(ABC):
     def refine_log_filename(self, run_index):
         new_log_file_name = self.get_log_file_name().replace('/run/', f'/run{run_index}/')
         self.set_log_file_name(new_log_file_name)
+
+    def load(self):
+        if self.get_log_file_name().lower().endswith(".parquet"):
+            return pd.read_parquet(self.get_log_file_name())
+
+        return pd.read_csv(self.get_log_file_name())
 
     def get_log_file_name(self):
         return self.log_file_name
