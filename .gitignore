@@ -4,5 +4,6 @@
 pyphi.log
 live_logs/**
 logs/**
+logs_csv/**
 .vscode/**
 .venv/**
