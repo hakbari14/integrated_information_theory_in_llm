@@ -15,4 +15,4 @@ class iit_learnability_calculate_iit_reward_openthought_qwen3_8b(iit_learnabilit
 
 
 t = iit_learnability_calculate_iit_reward_openthought_qwen3_8b(n_processes=50, batch_size=4)
-t.calculate_iit_reward(from_run_number=2, to_run_number=3)
+t.calculate_iit_reward(from_run_number=1, to_run_number=2)

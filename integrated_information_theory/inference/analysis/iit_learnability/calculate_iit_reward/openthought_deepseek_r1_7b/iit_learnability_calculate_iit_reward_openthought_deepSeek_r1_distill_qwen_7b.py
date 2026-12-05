@@ -14,6 +14,6 @@ class iit_learnability_calculate_iit_reward_openthought_deepSeek_r1_distill_qwen
         return iit_learnability_calculate_logger(log_file_name = f'logs/iit_learnability/openthought_deepseek_r1_7b/run_{run_number}/iit_learnability_calculate_iit_reward_openthought_deepSeek_r1_distill_qwen_7b.csv')
 
 
-t = iit_learnability_calculate_iit_reward_openthought_deepSeek_r1_distill_qwen_7b(n_processes=40, batch_size=4)
-t.calculate_iit_reward(from_run_number=2, to_run_number=3)
+t = iit_learnability_calculate_iit_reward_openthought_deepSeek_r1_distill_qwen_7b(n_processes=50, batch_size=4)
+t.calculate_iit_reward(from_run_number=1, to_run_number=2)
 
