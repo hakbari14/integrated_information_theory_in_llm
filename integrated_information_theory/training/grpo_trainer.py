@@ -170,8 +170,8 @@ class grpo_trainer(ABC):
         self.get_logger().write_to_log_file()
         return rewards
 
-    def accuracy_reward(self, completions, target, **kwargs):
-        rewards = []
+    def accuracy_reward(self, completions, target, log_metric=None, **kwargs):
+        rewards, accuracy_step_list = [], []
         split_list = kwargs.get("split")     
         sample_ids = kwargs.get("sample_id") 
         problem_ids = kwargs.get("problem_id", None)
@@ -181,7 +181,7 @@ class grpo_trainer(ABC):
         trainer = self.get_trainer()
         model = trainer.model
         tokenizer = trainer.processing_class
-
+        
         for i, (completion, gt) in enumerate(zip(completions, target)):
             split = split_list[i]
             sample_ID = sample_ids[i]
@@ -205,14 +205,19 @@ class grpo_trainer(ABC):
                 log.set_accuracy(acc_reward == 1.0)
                 log.set_final_answer(answer)
                 log.set_accuracy_reward(acc_reward)
+                accuracy_step_list.append(acc_reward)
                 rewards.append(acc_reward * self.get_iit_calculator().get_config().get_coefficient_accuracy_reward())
             except Exception as ex :
                 log.set_accuracy(False)
                 log.set_accuracy_reward(0.0)
+                accuracy_step_list.append(0.0)
                 rewards.append(0.0)
             
             self.get_logger().add_to_buffer(log)
 
+        if log_metric is not None:
+            log_metric("accuracy_mean", float(np.mean(accuracy_step_list)))
+        
         self.old_step_accuracy = self.current_step_accuracy
         self.current_step_accuracy = np.mean(rewards)
         if training_type_enum.BASELINE == self.training_type:
