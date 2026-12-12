@@ -64,7 +64,8 @@ class gpqa_dataset(math_dataset_handler):
         return {
                 "prompt": self.tokenizer.apply_chat_template(r1_prefix, tokenize=False, continue_final_message=True), 
                 "target": final_answer,
-                "problem_id": problem_id
+                "problem_id": problem_id,
+                "question": question
                 }
 
 
