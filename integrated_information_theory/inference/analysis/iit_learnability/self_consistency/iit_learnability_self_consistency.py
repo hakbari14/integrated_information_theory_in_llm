@@ -149,10 +149,11 @@ class iit_learnability_self_consistency(ABC):
           
                 prompt_log_list.append(log)       
 
-            logger.add_to_buffer_list(prompt_log_list)
-            logger.write_to_log_file()
+            logger.append_log_files(prompt_log_list)
+            logger.flush()
             del prompt_log_list, prompt_emb
-                
+        
+        logger.close()        
         self.released_gpu_memory(model, tokenizer)
         return None
 

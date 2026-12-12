@@ -109,9 +109,6 @@ class logger(ABC):
         self.set_log_file_name(new_log_file_name)
 
     def load(self):
-        if self.get_log_file_name().lower().endswith(".parquet"):
-            return pd.read_parquet(self.get_log_file_name())
-
         return pd.read_csv(self.get_log_file_name())
 
     def get_log_file_name(self):
