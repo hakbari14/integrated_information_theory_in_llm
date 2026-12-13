@@ -3,6 +3,7 @@ from abc import ABC, abstractmethod
 from transformers import AutoTokenizer
 import configparser
 from datasets import disable_caching
+import re 
 
 class dataset_handler(ABC): 
 
@@ -55,6 +56,21 @@ class dataset_handler(ABC):
         
     def verify_final_answer(self, target, final_answer):
         return final_answer == target, final_answer
+
+    def multiple_choice_answer(self, solution: str, letters: str) -> str:
+        answer = solution.split('</think>')[-1]
+        patterns = [
+            rf'(?i:the\s+correct\s+answer\s+is)[\s:*(\-]*([{letters}])\b',
+            rf'(?i:boxed)\s*\{{[\s*(]*(?:\\text\{{)?[\s*(]*([{letters}])\b',
+            rf'(?i:answer)(?i:\s+is)?[\s:*(\[\-_=]*(?i:option|choice)?[\s:*(\[\-_=]*([{letters}])\b',
+            rf'^\s*\(?([{letters}])\)?(?:[.:)]|\s*(?:\n|$))',   # the response is the letter itself: "C" or "C. thymine"
+        ]
+        for pattern in patterns:
+            matches = re.findall(pattern, answer)
+            if matches:
+                return matches[-1]
+
+        return None
 
     def get_config(self): 
         return self.config
