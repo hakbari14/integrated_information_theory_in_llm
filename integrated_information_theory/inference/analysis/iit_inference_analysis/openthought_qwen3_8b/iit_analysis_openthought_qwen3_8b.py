@@ -20,8 +20,10 @@ class iit_analysis_openthought_qwen3_8b(iit_inference_analysis):
         return 5000
 
     def create_logger(self, run_number) -> iit_inference_analysis_logger:
-        return iit_inference_analysis_logger(log_file_name = f'integrated_information_theory/inference/analysis/iit_inference_analysis/openthought_qwen3_8b/run_{run_number}/iit_analysis_openthought_qwen3_8b.csv')
+        return iit_inference_analysis_logger(log_file_name = f'logs/iit_inference_analysis/openthought_qwen3_8b/run_{run_number}/iit_analysis_openthought_qwen3_8b.csv')
 
+    def get_result_filename(self, run_number: int) -> str:
+        return f'logs/iit_inference_analysis/openthought_qwen3_8b/run_{run_number}/result_iit_learnability_openthought_qwen3_8b.csv'
 
 t = iit_analysis_openthought_qwen3_8b(modelname='Qwen/Qwen3-8B', num_sequences=192, num_sequences_tpm=4)
 # t.run(from_run_number=1, to_run_number=2)

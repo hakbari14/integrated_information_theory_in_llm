@@ -91,21 +91,8 @@ class iit_inference_analysis(ABC):
                 results.extend(learner.run())
                 
             columns = ["Model", "Low_High_Ratio", "Reward", "R2", "Spearman","Auroc","pairwise_ranking","Accuracy"]
-            df = pd.DataFrame(results)[columns]
-            df = df.sort_values(
-                by=["Reward", "Low_High_Ratio", "Model"],
-                ascending=True,
-            ).reset_index(drop=True)            
-            print(df.to_string(index=False, na_rep="N/A",
-                formatters={
-                    "R2": lambda x: f"{x:.4f}",
-                    "Spearman": lambda x: f"{x:.4f}",
-                    "Auroc": lambda x: f"{x:.4f}",
-                    "pairwise_ranking": lambda x: f"{x:.4f}",
-                    "Accuracy": lambda x: f"{x:.4f}",
-                },
-            ))
-            
+            results_df = pd.DataFrame(results)[columns]
+            results_df.to_csv(self.get_result_filename(run_number), index=False, encoding="utf-8")
             print(f"{'*' * 210}")
 
     @torch.inference_mode()
@@ -366,3 +353,6 @@ class iit_inference_analysis(ABC):
     def create_logger(self, run_number) -> iit_inference_analysis_logger:
         pass
 
+    @abstractmethod
+    def get_result_filename(self, run_number: int) -> str:
+        pass

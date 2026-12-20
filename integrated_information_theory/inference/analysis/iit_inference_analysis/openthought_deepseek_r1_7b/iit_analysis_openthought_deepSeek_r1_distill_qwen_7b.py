@@ -20,7 +20,10 @@ class iit_analysis_openthought_deepSeek_r1_distill_qwen_7b(iit_inference_analysi
         return 5000
 
     def create_logger(self, run_number) -> iit_inference_analysis_logger:
-        return iit_inference_analysis_logger(log_file_name = f'integrated_information_theory/inference/analysis/iit_inference_analysis/openthought_deepseek_r1_7b/run_{run_number}/iit_analysis_openthought_deepSeek_r1_distill_qwen_7b.csv')
+        return iit_inference_analysis_logger(log_file_name = f'logs/iit_inference_analysis/openthought_deepseek_r1_7b/run_{run_number}/iit_analysis_openthought_deepSeek_r1_distill_qwen_7b.csv')
+
+    def get_result_filename(self, run_number: int) -> str:
+        return f'logs/iit_inference_analysis/openthought_deepseek_r1_7b/run_{run_number}/result_iit_learnability_openthought_deepSeek_r1_distill_qwen_7b.csv'
 
 
 t = iit_analysis_openthought_deepSeek_r1_distill_qwen_7b(modelname='deepseek-ai/DeepSeek-R1-Distill-Qwen-7B', num_sequences=192, num_sequences_tpm=4)
